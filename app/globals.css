@@ -119,6 +119,27 @@ body {
   animation: drawer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes cta-dot-wave {
+  0% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+}
+
+.cta-dots:hover .cta-dots__dot,
+.cta-dots:focus-visible .cta-dots__dot {
+  animation: cta-dot-wave 0.36s ease-out both;
+  animation-delay: calc(var(--i) * 18ms);
+}
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -132,7 +153,9 @@ body {
   .animate-hero-photo,
   .animate-hero-rise,
   .animate-hero-rise-delay,
-  .animate-drawer-in {
+  .animate-drawer-in,
+  .cta-dots:hover .cta-dots__dot,
+  .cta-dots:focus-visible .cta-dots__dot {
     animation: none;
   }
 }
