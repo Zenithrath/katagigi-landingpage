@@ -119,6 +119,67 @@ body {
   animation: drawer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Services Stack: looping line drawing + sequential chip glow + film grain */
+@keyframes svc-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  55%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes svc-chip {
+  0%,
+  100% {
+    background-color: #ffffff;
+    color: #4b6985;
+    border-color: rgba(38, 75, 111, 0.16);
+  }
+  8%,
+  24% {
+    background-color: #40a6d6;
+    color: #ffffff;
+    border-color: #40a6d6;
+  }
+  34% {
+    background-color: #ffffff;
+    color: #4b6985;
+    border-color: rgba(38, 75, 111, 0.16);
+  }
+}
+
+.svc-draw path,
+.svc-draw circle,
+.svc-draw line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: svc-draw 3.6s ease-in-out infinite;
+}
+
+.svc-chip {
+  animation: svc-chip 7.5s ease-in-out infinite;
+}
+
+.svc-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-draw path,
+  .svc-draw circle,
+  .svc-draw line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .svc-chip {
+    animation: none;
+  }
+}
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
