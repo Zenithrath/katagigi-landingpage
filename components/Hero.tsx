@@ -1,134 +1,164 @@
-import { Star, ShieldCheck, Clock, CalendarCheck, MessageCircle, BadgeCheck } from "lucide-react";
-import Reveal from "./Reveal";
-import { doctors, heroImages, site } from "@/data/content";
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowDown, MapPin, Star } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero() {
-  return (
-    <section id="beranda" className="relative overflow-hidden bg-white">
-      {/* Mesh gradient modern */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-emerald-50/80 via-white to-white" />
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-gradient-to-br from-emerald-200/60 to-teal-100/40 blur-3xl" />
-      <div className="pointer-events-none absolute -left-48 top-72 h-[28rem] w-[28rem] rounded-full bg-gradient-to-tr from-teal-100/60 to-emerald-50/40 blur-3xl" />
-      <div className="bg-dots pointer-events-none absolute inset-x-0 top-0 h-72 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+  const sectionRef = useRef<HTMLElement | null>(null);
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-32 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-24 lg:pt-40">
-        <Reveal>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-xs font-bold text-slate-700 ring-1 ring-slate-200/80 shadow-sm">
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-[11px] font-extrabold text-white">
-              <Star className="h-3 w-3 fill-white" /> 4.9
-            </span>
-            dari 2.300+ ulasan pasien
-          </span>
-          <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.05] tracking-tighter text-slate-900 sm:text-6xl">
-            Senyum cerah
-            <br />
-            dimulai dari{" "}
-            <span className="bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 bg-clip-text text-transparent">
-              gigi sehat
-            </span>
-          </h1>
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-500 sm:text-lg">
-            {site.name} melayani 6 poli — umum, konservasi, behel, bedah mulut,
-            gigi anak, hingga gigi palsu — dengan harga sesuai pricelist klinik
-            dan reservasi semudah chat.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href="#reservasi"
-              className="btn-shiny-emerald inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-bold text-white"
-            >
-              <CalendarCheck className="h-4 w-4" />
-              Reservasi Sekarang
-            </a>
-            <a
-              href={site.phoneHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-bold text-slate-800 ring-1 ring-slate-200 transition-all hover:ring-emerald-300 hover:text-emerald-800 shadow-sm"
-            >
-              <MessageCircle className="h-4 w-4 text-emerald-600" />
-              Chat WhatsApp
-            </a>
-          </div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <span className="flex items-center gap-2.5">
-              <span className="flex -space-x-2.5">
-                {doctors.slice(0, 4).map((d) => (
-                  <img
-                    key={d.name}
-                    src={d.photo}
-                    alt={d.name}
-                    className="h-9 w-9 rounded-full object-cover ring-2 ring-white"
-                    loading="lazy"
+  useEffect(() => {
+    const triggerEl = sectionRef.current;
+    if (!triggerEl) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: triggerEl,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      const layers = [
+        { layer: "1", yPercent: 28, scale: 1.07 },
+        { layer: "2", yPercent: 18, scale: 1 },
+        { layer: "3", yPercent: 16, scale: 1 },
+        { layer: "4", yPercent: 10, scale: 1 },
+      ];
+
+      layers.forEach(({ layer, yPercent, scale }) => {
+        const targets = triggerEl.querySelectorAll(
+          `[data-parallax-layer="${layer}"]`
+        );
+        if (targets.length) {
+          tl.to(
+            targets,
+            {
+              yPercent,
+              scale,
+              ease: "none",
+            },
+            0
+          );
+        }
+      });
+    }, triggerEl);
+
+    return () => ctx.revert();
+  }, []);
+
+  const handleScrollDown = () => {
+    document.getElementById("layanan")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <section
+      id="beranda"
+      ref={sectionRef}
+      data-parallax-layers
+      aria-label="Kata Gigi — Klinik Gigi Banjarmasin dan Banjarbaru"
+      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#EAF3FA]"
+    >
+      {/* Layer 1: Full-Bleed Crisp Light-Blue & Pure-White Dental Suite (Deepest Parallax Layer) */}
+      <div
+        data-parallax-layer="1"
+        className="pointer-events-none absolute inset-0 will-change-transform"
+      >
+        <img
+          src="/images/hero-clinic.jpg"
+          alt="Ruang perawatan klinik gigi Kata Gigi bernuansa putih dan biru muda yang tenang dan estetik"
+          className="animate-hero-photo h-full w-full object-cover object-center select-none"
+          loading="eager"
+          fetchPriority="high"
+          draggable={false}
+        />
+      </div>
+
+      {/* Layer 2: Minimal Corner Skylight Feather Strictly Behind the Top-Left Transparent Logo */}
+      <div
+        aria-hidden="true"
+        data-parallax-layer="2"
+        className="pointer-events-none absolute left-0 top-0 hidden h-[120px] w-[260px] bg-[radial-gradient(ellipse_200px_90px_at_24%_28%,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.45)_52%,transparent_100%)] will-change-transform lg:block"
+      />
+
+      {/* Ultra-Light Grounding Tint at Bottom Edge Only */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[24%] bg-gradient-to-t from-[#DCECF8]/40 via-[#EAF4FC]/14 to-transparent"
+      />
+
+      {/* Bottom Editorial Stage (Parallax Foreground Layers 3 & 4) */}
+      <div className="relative z-10 w-full px-5 pb-6 pt-24 sm:px-9 sm:pb-9 lg:px-11 lg:pb-11">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-10">
+          {/* Layer 3: Crisp 2-Line Headline + Clean Star & Branch Info */}
+          <div
+            data-parallax-layer="3"
+            className="animate-hero-rise max-w-[780px] will-change-transform"
+          >
+            <h1 className="text-[clamp(1.65rem,3.4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#102B46] drop-shadow-[0_1px_14px_rgba(255,255,255,0.65)]">
+              <span className="block sm:whitespace-nowrap">
+                Wujudkan Senyum Sehat
+              </span>
+              <span className="block sm:whitespace-nowrap text-[#264B6F]">
+                yang Selalu Anda Impikan
+              </span>
+            </h1>
+
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:mt-5">
+              <div
+                className="flex items-center gap-0.5 text-[#40A6D6]"
+                aria-label="Klinik gigi terpercaya di Banjarmasin dan Banjarbaru"
+              >
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <Star
+                    key={idx}
+                    className="h-3.5 w-3.5 fill-current sm:h-4 sm:w-4"
+                    aria-hidden="true"
                   />
                 ))}
-              </span>
-              <span className="text-xs font-semibold leading-tight text-slate-500">
-                <span className="block text-sm font-extrabold text-slate-900">25.000+ pasien</span>
-                senyumnya dirawat di sini
-              </span>
-            </span>
-          </div>
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium text-slate-500">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              Dokter bersertifikat
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-emerald-600" />
-              {site.hours}
-            </span>
-          </div>
-        </Reveal>
-
-        <Reveal delay={150} className="relative">
-          <div className="relative grid grid-cols-2 gap-4">
-            <div className="overflow-hidden rounded-[2rem] shadow-2xl shadow-emerald-900/15 ring-1 ring-slate-900/5">
-              <img
-                src={heroImages.main}
-                alt="Perawatan gigi modern di KataGigi"
-                className="h-72 w-full object-cover sm:h-[26rem]"
-                loading="eager"
-              />
-            </div>
-            <div className="mt-10 overflow-hidden rounded-[2rem] shadow-2xl shadow-emerald-900/15 ring-1 ring-slate-900/5">
-              <img
-                src={heroImages.secondary}
-                alt="Dokter gigi KataGigi merawat pasien"
-                className="h-72 w-full object-cover sm:h-[26rem]"
-                loading="eager"
-              />
-            </div>
-
-            {/* Badge melayang: slot hari ini */}
-            <div className="animate-float absolute -left-2 top-8 rounded-2xl bg-white/90 p-3.5 shadow-xl ring-1 ring-slate-900/5 backdrop-blur sm:-left-6">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">
-                  <BadgeCheck className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block text-sm font-extrabold text-slate-900">Slot hari ini</span>
-                  <span className="block text-xs font-semibold text-emerald-700">6 jadwal tersisa</span>
-                </span>
               </div>
-            </div>
-
-            {/* Badge melayang: cabang */}
-            <div className="animate-float-slow absolute -bottom-4 right-2 rounded-2xl bg-white/90 p-3.5 shadow-xl ring-1 ring-slate-900/5 backdrop-blur sm:-right-4">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-base font-extrabold text-white">
-                  4
-                </span>
+              <span
+                aria-hidden="true"
+                className="hidden h-3.5 w-px bg-[#264B6F]/25 sm:inline-block"
+              />
+              <p className="inline-flex items-center gap-1.5 text-[12.5px] font-medium tracking-[-0.005em] text-[#1D3F5F] sm:text-[13px]">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#40A6D6]" />
                 <span>
-                  <span className="block text-sm font-extrabold text-slate-900">Cabang klinik</span>
-                  <a href="#cabang" className="block text-xs font-bold text-emerald-700 hover:text-emerald-900">
-                    Lihat lokasi →
-                  </a>
+                  Banjarmasin &amp; Loktabat Banjarbaru · Senin–Sabtu 09.00–21.00
                 </span>
-              </div>
+              </p>
             </div>
           </div>
-        </Reveal>
+
+          {/* Layer 4: Restrained Editorial Subcopy + Subtle Scroll Cue */}
+          <div
+            data-parallax-layer="4"
+            className="animate-hero-rise-delay flex max-w-[355px] flex-col items-start gap-3 md:items-end md:pb-1 md:text-right will-change-transform"
+          >
+            <p className="text-[13.5px] font-medium leading-[1.58] text-[#1E4161] drop-shadow-[0_1px_10px_rgba(255,255,255,0.65)] sm:text-[14.5px]">
+              Sehat tidak harus mahal — perawatan gigi estetik dan nyaman di
+              Alalak Utara Banjarmasin &amp; Jl. STM Loktabat Banjarbaru.
+            </p>
+            <button
+              type="button"
+              onClick={handleScrollDown}
+              className="group inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold tracking-[0.02em] text-[#264B6F] transition-colors hover:text-[#40A6D6]"
+            >
+              <span>Lihat layanan</span>
+              <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,25 +1,47 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "KataGigi — Klinik Gigi Modern untuk Senyum Cerah",
+  title: "Kata Gigi — Sehat Tidak Harus Mahal | Banjarmasin & Banjarbaru",
   description:
-    "KataGigi menyediakan layanan perawatan gigi lengkap: scaling, tambal, behel, bleaching, implan, dan gigi anak. Reservasi mudah via WhatsApp, dokter teliti, klinik nyaman untuk keluarga.",
-  keywords: ["klinik gigi", "dokter gigi", "kata gigi", "reservasi dokter gigi", "perawatan gigi", "scaling", "behel", "bleaching"],
+    "Klinik Pratama Kata Gigi hadir di Banjarmasin (Jl. Perdagangan No. 2, Alalak Utara) dan Banjarbaru (Jl. STM, Loktabat Utara). Perawatan gigi hangat, estetik, dan terjangkau.",
+  keywords: [
+    "Kata Gigi",
+    "Klinik Pratama Kata Gigi",
+    "klinik gigi Banjarmasin",
+    "klinik gigi Banjarbaru",
+    "klinik gigi Loktabat",
+    "dokter gigi Banjarmasin",
+    "dokter gigi Banjarbaru",
+    "sehat tidak harus mahal",
+  ],
   openGraph: {
-    title: "KataGigi — Perawatan Gigi untuk Senyum Cerah",
+    title: "Kata Gigi — Sehat Tidak Harus Mahal",
     description:
-      "Layanan gigi lengkap dengan dokter teliti dan reservasi mudah. Booking sekarang via WhatsApp.",
+      "Klinik gigi di Banjarmasin (Alalak Utara) & Banjarbaru (Loktabat Utara). Perawatan lengkap, nyaman, dan harga terjangkau.",
     type: "website",
     locale: "id_ID",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kata Gigi — Klinik Gigi Banjarmasin & Banjarbaru",
+    description:
+      "Sehat tidak harus mahal. Hadir di Banjarmasin dan Loktabat Utara, Banjarbaru.",
   },
 };
 
@@ -29,8 +51,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={`${jakarta.variable} h-full scroll-smooth`}>
-      <body className="flex min-h-full flex-col bg-white font-sans text-slate-900 antialiased">
+    <html
+      lang="id"
+      suppressHydrationWarning
+      className={`${jakarta.variable} ${mono.variable} h-full scroll-smooth`}
+    >
+      <body
+        suppressHydrationWarning
+        className="flex min-h-full flex-col bg-[#F4F9FD] font-sans text-[#132F4A] antialiased"
+      >
         {children}
       </body>
     </html>

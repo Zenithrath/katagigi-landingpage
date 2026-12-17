@@ -1,0 +1,52 @@
+"use client";
+
+import { useState } from "react";
+import SmoothScrollProvider from "./SmoothScrollProvider";
+import Navbar from "./Navbar";
+import Hero from "./Hero";
+import LayananSection from "./LayananSection";
+import CabangSection, { type BranchId } from "./CabangSection";
+import ReservasiSection from "./ReservasiSection";
+import FooterSection from "./FooterSection";
+
+export default function KataGigiLanding() {
+  const [selectedBranchId, setSelectedBranchId] =
+    useState<BranchId>("banjarmasin");
+  const [selectedService, setSelectedService] = useState<string>(
+    "Umum · Scaling & Checkup"
+  );
+
+  const jumpToReservasi = () => {
+    document
+      .getElementById("reservasi")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const handleSelectService = (bookingLabel: string) => {
+    setSelectedService(bookingLabel);
+    jumpToReservasi();
+  };
+
+  const handleSelectBranch = (branchId: BranchId) => {
+    setSelectedBranchId(branchId);
+    jumpToReservasi();
+  };
+
+  return (
+    <SmoothScrollProvider>
+      <Navbar />
+      <main>
+        <Hero />
+        <LayananSection onSelectService={handleSelectService} />
+        <CabangSection onSelectBranchForBooking={handleSelectBranch} />
+        <ReservasiSection
+          selectedBranchId={selectedBranchId}
+          onBranchChange={setSelectedBranchId}
+          selectedService={selectedService}
+          onServiceChange={setSelectedService}
+        />
+      </main>
+      <FooterSection onSelectService={handleSelectService} />
+    </SmoothScrollProvider>
+  );
+}
