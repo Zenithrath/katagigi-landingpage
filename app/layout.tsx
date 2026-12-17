@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   title: "Kata Gigi — Sehat Tidak Harus Mahal | Banjarmasin & Banjarbaru",
   description:
     "Klinik Pratama Kata Gigi hadir di Banjarmasin (Jl. Perdagangan No. 2, Alalak Utara) dan Banjarbaru (Jl. STM, Loktabat Utara). Perawatan gigi hangat, estetik, dan terjangkau.",
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
   keywords: [
     "Kata Gigi",
     "Klinik Pratama Kata Gigi",
