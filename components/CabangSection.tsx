@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CalendarCheck2, Clock, MapPin, Phone } from "lucide-react";
 
 export type BranchId = "banjarmasin" | "banjarbaru";
@@ -73,6 +73,30 @@ export default function CabangSection({
 }) {
   const [activeBranchId, setActiveBranchId] = useState<BranchId>("banjarmasin");
   const [mapActive, setMapActive] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
+  const mapBoxRef = useRef<HTMLDivElement | null>(null);
+
+  // Mount the embed only after layout has settled so Google sizes the map to the full box.
+  useEffect(() => {
+    const id = requestAnimationFrame(() =>
+      requestAnimationFrame(() => setMapReady(true))
+    );
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  // Release the map's scroll/touch lock as soon as the user touches anywhere else.
+  useEffect(() => {
+    if (!mapActive) return;
+    const release = (e: Event) => {
+      if (!mapBoxRef.current?.contains(e.target as Node)) setMapActive(false);
+    };
+    document.addEventListener("pointerdown", release, true);
+    const timer = window.setTimeout(() => setMapActive(false), 12000);
+    return () => {
+      document.removeEventListener("pointerdown", release, true);
+      window.clearTimeout(timer);
+    };
+  }, [mapActive]);
   const activeBranch =
     BRANCH_LIST.find((b) => b.id === activeBranchId) ?? BRANCH_LIST[0];
 
@@ -194,9 +218,11 @@ export default function CabangSection({
           </div>
 
           <div
+            ref={mapBoxRef}
             className="relative h-[195px] overflow-hidden rounded-2xl border border-[#264B6F]/10 bg-[#EAF4FC] md:col-span-7 md:h-auto md:min-h-[290px]"
             onMouseLeave={() => setMapActive(false)}
           >
+            {mapReady && (
             <iframe
               key={activeBranch.id}
               title={`Peta lokasi ${activeBranch.title}`}
@@ -207,6 +233,7 @@ export default function CabangSection({
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+            )}
             {!mapActive && (
               <button
                 type="button"
