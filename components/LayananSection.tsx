@@ -11,6 +11,7 @@ import {
 import {
   ArrowRight,
   Baby,
+  ChevronRight,
   Crown,
   ShieldCheck,
   Smile,
@@ -24,14 +25,11 @@ export interface PoliService {
   title: string;
   bookingLabel: string;
   price: string;
+  shortPrice: string;
   highlights: string;
   icon: React.ReactNode;
 }
 
-/**
- * Real 6 clinical categories & starting prices sourced directly from
- * katagigi-dignify dashboard seeders (UM, KV, ORTO, BM, PDO, PRO).
- */
 export const LEFT_POLI: PoliService[] = [
   {
     id: "umum",
@@ -39,6 +37,7 @@ export const LEFT_POLI: PoliService[] = [
     title: "Umum & Scaling",
     bookingLabel: "Umum · Scaling & Checkup",
     price: "Mulai Rp 25 rb",
+    shortPrice: "Rp 25 rb+",
     highlights: "Checkup · Scaling 99 rb · Dental Spa",
     icon: <Sparkles className="h-4 w-4" />,
   },
@@ -48,6 +47,7 @@ export const LEFT_POLI: PoliService[] = [
     title: "Konservasi",
     bookingLabel: "Konservasi · Tambal & Veneer",
     price: "Mulai Rp 100 rb",
+    shortPrice: "Rp 100 rb+",
     highlights: "Tambal · Veneer · Bleaching · PSA",
     icon: <ShieldCheck className="h-4 w-4" />,
   },
@@ -57,6 +57,7 @@ export const LEFT_POLI: PoliService[] = [
     title: "Ortodonsia",
     bookingLabel: "Ortodonsia · Behel & Kontrol",
     price: "Mulai Rp 150 rb",
+    shortPrice: "Rp 150 rb+",
     highlights: "Behel Metal · Kontrol · Retainer",
     icon: <Smile className="h-4 w-4" />,
   },
@@ -69,6 +70,7 @@ export const RIGHT_POLI: PoliService[] = [
     title: "Bedah Mulut",
     bookingLabel: "Bedah Mulut · Cabut & Odontektomi",
     price: "Mulai Rp 150 rb",
+    shortPrice: "Rp 150 rb+",
     highlights: "Cabut Gigi · Gigi 8 · Odontektomi",
     icon: <Stethoscope className="h-4 w-4" />,
   },
@@ -78,6 +80,7 @@ export const RIGHT_POLI: PoliService[] = [
     title: "Pedodonsia",
     bookingLabel: "Pedodonsia · Gigi Anak",
     price: "Mulai Rp 100 rb",
+    shortPrice: "Rp 100 rb+",
     highlights: "Cabut & Tambal Anak · Fluor · Sealant",
     icon: <Baby className="h-4 w-4" />,
   },
@@ -87,6 +90,7 @@ export const RIGHT_POLI: PoliService[] = [
     title: "Prostodonsia",
     bookingLabel: "Prostodonsia · Gigi Palsu & Crown",
     price: "Mulai Rp 500 rb",
+    shortPrice: "Rp 500 rb+",
     highlights: "Akrilik · Valplast · Crown · Guard",
     icon: <Crown className="h-4 w-4" />,
   },
@@ -96,12 +100,12 @@ export const ALL_POLI: PoliService[] = [...LEFT_POLI, ...RIGHT_POLI];
 
 const COMPACT_STATS = [
   { value: 2, suffix: "", label: "Cabang" },
-  { value: 6, suffix: "", label: "Poli Layanan" },
-  { value: 80, suffix: "+", label: "Jenis Tindakan" },
-  { value: 99, suffix: " rb", label: "Scaling Mulai" },
+  { value: 6, suffix: "", label: "Poli" },
+  { value: 80, suffix: "+", label: "Tindakan" },
+  { value: 99, suffix: "rb", label: "Scaling" },
 ];
 
-function PoliItem({
+function DesktopPoliCard({
   item,
   direction,
   delay,
@@ -175,17 +179,17 @@ function InlineStat({
   return (
     <div
       ref={ref}
-      className="flex flex-col items-center justify-center px-3 py-3 text-center"
+      className="flex flex-col items-center justify-center px-2 py-2.5 text-center sm:px-3 sm:py-3"
     >
-      <div className="flex items-baseline text-[20px] font-bold tracking-tight text-[#102B46] sm:text-[22px]">
+      <div className="flex items-baseline text-[17px] font-bold tracking-tight text-[#102B46] sm:text-[22px]">
         <motion.span>{display}</motion.span>
         {suffix && (
-          <span className="ml-0.5 text-[13px] font-semibold text-[#40A6D6]">
+          <span className="ml-0.5 text-[11px] font-semibold text-[#40A6D6] sm:text-[13px]">
             {suffix}
           </span>
         )}
       </div>
-      <span className="mt-0.5 text-[11.5px] font-medium text-[#5A7892]">
+      <span className="mt-0.5 text-[10.5px] font-medium text-[#5A7892] sm:text-[11.5px]">
         {label}
       </span>
     </div>
@@ -210,38 +214,71 @@ export default function LayananSection({
     <section
       id="layanan"
       ref={sectionRef}
-      className="relative z-20 -mt-5 overflow-hidden rounded-t-[24px] bg-gradient-to-b from-[#F5FAFE] via-white to-[#F5FAFE] px-4 py-12 text-[#102B46] shadow-[0_-18px_42px_rgba(19,47,74,0.07)] sm:rounded-t-[32px] sm:px-8 sm:py-16 lg:px-10"
+      className="relative z-20 -mt-5 overflow-hidden rounded-t-[24px] bg-gradient-to-b from-[#F5FAFE] via-white to-[#F5FAFE] px-4 py-10 text-[#102B46] shadow-[0_-18px_42px_rgba(19,47,74,0.08)] sm:rounded-t-[32px] sm:px-8 sm:py-16 lg:px-10"
     >
-      {/* Subtle Sky-Blue Ambient Orbs */}
       <motion.div
         aria-hidden="true"
         style={{ y: y1 }}
-        className="pointer-events-none absolute -left-10 top-12 h-48 w-48 rounded-full bg-[#40A6D6]/8 blur-3xl"
+        className="pointer-events-none absolute -left-10 top-12 hidden h-48 w-48 rounded-full bg-[#40A6D6]/8 blur-3xl md:block"
       />
       <motion.div
         aria-hidden="true"
         style={{ y: y2 }}
-        className="pointer-events-none absolute -right-10 bottom-12 h-52 w-52 rounded-full bg-[#264B6F]/6 blur-3xl"
+        className="pointer-events-none absolute -right-10 bottom-12 hidden h-52 w-52 rounded-full bg-[#264B6F]/6 blur-3xl md:block"
       />
 
       <div className="relative z-10 mx-auto max-w-5xl">
-        {/* Compact Centered Header */}
-        <div className="mb-8 flex flex-col items-center text-center sm:mb-9">
-          <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#40A6D6]">
-            6 Poli · 80+ Tindakan
+        {/* Header: Left-Aligned Minimal on Mobile · Centered Editorial on Desktop */}
+        <div className="mb-5 flex items-baseline justify-between md:mb-9 md:flex-col md:items-center md:text-center">
+          <div className="md:flex md:flex-col md:items-center">
+            <span className="hidden font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#40A6D6] md:inline-block">
+              6 Poli · 80+ Tindakan
+            </span>
+            <h2 className="text-[1.35rem] font-semibold tracking-[-0.03em] text-[#102B46] md:mt-1.5 md:text-[clamp(1.45rem,2.4vw,1.95rem)]">
+              Layanan
+            </h2>
+            <span className="mt-2.5 hidden h-[2.5px] w-14 rounded-full bg-gradient-to-r from-[#40A6D6] to-[#264B6F] md:block" />
+          </div>
+          <span className="font-mono text-[10.5px] font-medium text-[#40A6D6] md:hidden">
+            6 Poli · Tap booking
           </span>
-          <h2 className="mt-1.5 text-[clamp(1.45rem,2.4vw,1.95rem)] font-semibold tracking-[-0.03em] text-[#102B46]">
-            Layanan Kata Gigi
-          </h2>
-          <span className="mt-2.5 h-[2.5px] w-14 rounded-full bg-gradient-to-r from-[#40A6D6] to-[#264B6F]" />
         </div>
 
-        {/* Proportionate 3-Column Showcase (Mobile stacked · Tablet 2-col · Desktop 3-col) */}
-        <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
-          {/* Left 3 Poli */}
+        {/* MOBILE (< md): Clean Apple-Style Grouped Minimalist List (Zero Duplicate Photo Bloat!) */}
+        <div className="divide-y divide-[#264B6F]/8 overflow-hidden rounded-2xl border border-[#264B6F]/10 bg-white shadow-[0_8px_24px_-16px_rgba(38,75,111,0.14)] md:hidden">
+          {ALL_POLI.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onSelectService(item.bookingLabel)}
+              className="flex w-full cursor-pointer items-center gap-3 px-4 py-3.5 text-left transition-colors active:bg-[#F1F8FD]"
+            >
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF7FE] text-[#264B6F]">
+                {item.icon}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[14px] font-semibold tracking-[-0.01em] text-[#102B46]">
+                  {item.title}
+                </p>
+                <p className="mt-0.5 truncate text-[11.5px] text-[#607D97]">
+                  {item.highlights}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1">
+                <span className="font-mono text-[11.5px] font-semibold text-[#40A6D6]">
+                  {item.shortPrice}
+                </span>
+                <ChevronRight className="h-4 w-4 text-[#A7BFCF]" />
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {/* TABLET & DESKTOP (md+): Signature 3-Column Showcase with Real Vertical Clinic Photo */}
+        <div className="hidden items-center gap-5 md:grid md:grid-cols-2 lg:grid-cols-12">
           <div className="space-y-2.5 lg:col-span-4">
             {LEFT_POLI.map((item, idx) => (
-              <PoliItem
+              <DesktopPoliCard
                 key={item.id}
                 item={item}
                 direction="left"
@@ -251,7 +288,6 @@ export default function LayananSection({
             ))}
           </div>
 
-          {/* Center Vertical Framed Clinic Photo (Refined, Not Oversized) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -259,7 +295,7 @@ export default function LayananSection({
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="order-first flex justify-center py-2 md:col-span-2 lg:order-none lg:col-span-4 lg:py-0"
           >
-            <div className="relative w-full max-w-[210px] sm:max-w-[235px] lg:max-w-[248px]">
+            <div className="relative w-full max-w-[235px] lg:max-w-[248px]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-2.5 rounded-[20px] border border-[#40A6D6]/35"
@@ -267,7 +303,7 @@ export default function LayananSection({
               <div className="group relative aspect-[3/4] overflow-hidden rounded-[16px] bg-[#EAF4FC] shadow-[0_18px_40px_-18px_rgba(38,75,111,0.28)]">
                 <img
                   src="/images/clinic-vertical.jpg"
-                  alt="Ruang perawatan Kata Gigi bernuansa putih dan biru muda"
+                  alt="Resepsionis dan logo 3D asli Klinik Pratama Kata Gigi"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
@@ -275,7 +311,7 @@ export default function LayananSection({
                   <button
                     type="button"
                     onClick={() => onSelectService("Umum · Scaling & Checkup")}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-[11.5px] font-semibold text-[#102B46] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#40A6D6]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-[11.5px] font-semibold text-[#102B46] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-white"
                   >
                     <span>Booking</span>
                     <ArrowRight className="h-3 w-3 text-[#40A6D6]" />
@@ -285,10 +321,9 @@ export default function LayananSection({
             </div>
           </motion.div>
 
-          {/* Right 3 Poli */}
           <div className="space-y-2.5 lg:col-span-4">
             {RIGHT_POLI.map((item, idx) => (
-              <PoliItem
+              <DesktopPoliCard
                 key={item.id}
                 item={item}
                 direction="right"
@@ -299,8 +334,8 @@ export default function LayananSection({
           </div>
         </div>
 
-        {/* Sleek Unified Compact Stat Strip (Replaces Tall Cards + Extra Banner) */}
-        <div className="mt-8 grid grid-cols-2 divide-x divide-y divide-[#264B6F]/8 overflow-hidden rounded-2xl border border-[#264B6F]/10 bg-white shadow-[0_10px_28px_-20px_rgba(38,75,111,0.16)] sm:grid-cols-4 sm:divide-y-0">
+        {/* Sleek Single-Row 4-Stat Strip on ALL Devices (4-col horizontal even on Mobile!) */}
+        <div className="mt-4 grid grid-cols-4 divide-x divide-[#264B6F]/8 overflow-hidden rounded-2xl border border-[#264B6F]/10 bg-white shadow-[0_8px_22px_-16px_rgba(38,75,111,0.14)] md:mt-8">
           {COMPACT_STATS.map((stat) => (
             <InlineStat
               key={stat.label}

@@ -79,19 +79,19 @@ export default function CabangSection({
   return (
     <section
       id="cabang"
-      className="relative z-20 bg-white px-4 py-12 sm:px-8 sm:py-16 lg:px-10"
+      className="relative z-20 bg-white px-4 py-9 sm:px-8 sm:py-16 lg:px-10"
     >
       <div className="mx-auto max-w-5xl">
-        {/* Compact Header + Sliding Pill Switcher */}
-        <div className="flex flex-col justify-between gap-3.5 sm:flex-row sm:items-center">
-          <h2 className="text-[clamp(1.4rem,2.2vw,1.85rem)] font-semibold tracking-[-0.03em] text-[#102B46]">
+        {/* Compact Header + iOS-Style Segmented Branch Toggle */}
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <h2 className="text-[1.35rem] font-semibold tracking-[-0.03em] text-[#102B46] sm:text-[clamp(1.4rem,2.2vw,1.85rem)]">
             Lokasi Cabang
           </h2>
 
           <div
             role="tablist"
             aria-label="Pilih lokasi cabang Kata Gigi"
-            className="relative grid w-full grid-cols-2 rounded-xl border border-[#264B6F]/12 bg-[#F2F8FD] p-1 sm:inline-grid sm:w-auto"
+            className="relative grid w-full grid-cols-2 rounded-xl border border-[#264B6F]/10 bg-[#F2F8FD] p-1 sm:inline-grid sm:w-auto"
           >
             <span
               aria-hidden="true"
@@ -116,16 +116,19 @@ export default function CabangSection({
                       : "text-[#264B6F]/75 hover:text-[#102B46]"
                   }`}
                 >
-                  {branch.shortLabel}
+                  <span className="sm:hidden">
+                    {branch.id === "banjarmasin" ? "Banjarmasin" : "Banjarbaru"}
+                  </span>
+                  <span className="hidden sm:inline">{branch.shortLabel}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Proportionate Card + Interactive Map */}
-        <div className="mt-6 grid grid-cols-1 items-stretch gap-4 md:grid-cols-12">
-          <div className="flex flex-col justify-between rounded-2xl border border-[#264B6F]/10 bg-[#F7FBFF] p-5 md:col-span-5">
+        {/* Proportionate Card + Slim Map on Mobile */}
+        <div className="mt-4 grid grid-cols-1 items-stretch gap-3.5 sm:mt-6 md:grid-cols-12 md:gap-4">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#264B6F]/10 bg-[#F7FBFF] p-4 sm:p-5 md:col-span-5">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#264B6F] ring-1 ring-[#40A6D6]/20">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#40A6D6]" />
@@ -191,14 +194,14 @@ export default function CabangSection({
           </div>
 
           <div
-            className="relative min-h-[240px] overflow-hidden rounded-2xl border border-[#264B6F]/10 bg-[#EAF4FC] md:col-span-7 md:min-h-[290px]"
+            className="relative h-[195px] overflow-hidden rounded-2xl border border-[#264B6F]/10 bg-[#EAF4FC] md:col-span-7 md:h-auto md:min-h-[290px]"
             onMouseLeave={() => setMapActive(false)}
           >
             <iframe
               key={activeBranch.id}
               title={`Peta lokasi ${activeBranch.title}`}
               src={activeBranch.mapsEmbed}
-              className={`h-full min-h-[240px] w-full border-0 md:min-h-[290px] ${
+              className={`absolute inset-0 h-full w-full border-0 ${
                 mapActive ? "pointer-events-auto" : "pointer-events-none"
               }`}
               loading="lazy"
