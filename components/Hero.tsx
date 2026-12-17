@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, MapPin, Star } from "lucide-react";
+import { smoothScrollToId } from "./SmoothScrollProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,10 +31,10 @@ export default function Hero() {
       });
 
       const layers = [
-        { layer: "1", yPercent: 28, scale: 1.07 },
-        { layer: "2", yPercent: 18, scale: 1 },
-        { layer: "3", yPercent: 16, scale: 1 },
-        { layer: "4", yPercent: 10, scale: 1 },
+        { layer: "1", yPercent: 24, scale: 1.06 },
+        { layer: "2", yPercent: 16, scale: 1 },
+        { layer: "3", yPercent: 14, scale: 1 },
+        { layer: "4", yPercent: 8, scale: 1 },
       ];
 
       layers.forEach(({ layer, yPercent, scale }) => {
@@ -58,7 +59,7 @@ export default function Hero() {
   }, []);
 
   const handleScrollDown = () => {
-    document.getElementById("layanan")?.scrollIntoView({ behavior: "smooth" });
+    smoothScrollToId("layanan");
   };
 
   return (
@@ -67,16 +68,16 @@ export default function Hero() {
       ref={sectionRef}
       data-parallax-layers
       aria-label="Kata Gigi — Klinik Gigi Banjarmasin dan Banjarbaru"
-      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#EAF3FA]"
+      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#0D2847]"
     >
-      {/* Layer 1: Full-Bleed Crisp Light-Blue & Pure-White Dental Suite (Deepest Parallax Layer) */}
+      {/* Layer 1: Authentic Owner-Uploaded Kata Gigi Interior Photo (Zero AI Slop) */}
       <div
         data-parallax-layer="1"
         className="pointer-events-none absolute inset-0 will-change-transform"
       >
         <img
           src="/images/hero-clinic.jpg"
-          alt="Ruang perawatan klinik gigi Kata Gigi bernuansa putih dan biru muda yang tenang dan estetik"
+          alt="Interior resepsionis dan ruang tunggu asli Klinik Pratama Kata Gigi"
           className="animate-hero-photo h-full w-full object-cover object-center select-none"
           loading="eager"
           fetchPriority="high"
@@ -84,40 +85,46 @@ export default function Hero() {
         />
       </div>
 
-      {/* Layer 2: Minimal Corner Skylight Feather Strictly Behind the Top-Left Transparent Logo */}
+      {/* Layer 2: Soft Top-Left Skylight Feather Strictly Behind the Transparent Kata Gigi Logo */}
       <div
         aria-hidden="true"
         data-parallax-layer="2"
-        className="pointer-events-none absolute left-0 top-0 hidden h-[120px] w-[260px] bg-[radial-gradient(ellipse_200px_90px_at_24%_28%,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.45)_52%,transparent_100%)] will-change-transform lg:block"
+        className="pointer-events-none absolute left-0 top-0 hidden h-[130px] w-[280px] bg-[radial-gradient(ellipse_220px_96px_at_24%_28%,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.52)_54%,transparent_100%)] will-change-transform lg:block"
       />
 
-      {/* Ultra-Light Grounding Tint at Bottom Edge Only */}
+      {/* Subtle Top-Right Navy Shade for White Address Readability */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[24%] bg-gradient-to-t from-[#DCECF8]/40 via-[#EAF4FC]/14 to-transparent"
+        className="pointer-events-none absolute right-0 top-0 hidden h-[110px] w-[420px] bg-[radial-gradient(ellipse_340px_95px_at_85%_20%,rgba(7,31,58,0.45)_0%,transparent_100%)] lg:block"
+      />
+
+      {/* Refined Deep-Navy Bottom Vignette Strictly on Lower Floor (Leaves Illuminated Kata Gigi Wall & Lounge Crisp) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#081F38]/86 via-[#0C2B4D]/46 via-44% to-transparent"
       />
 
       {/* Bottom Editorial Stage (Parallax Foreground Layers 3 & 4) */}
-      <div className="relative z-10 w-full px-5 pb-6 pt-24 sm:px-9 sm:pb-9 lg:px-11 lg:pb-11">
+      <div className="relative z-10 w-full px-5 pb-7 pt-24 sm:px-9 sm:pb-10 lg:px-11 lg:pb-11">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-10">
-          {/* Layer 3: Crisp 2-Line Headline + Clean Star & Branch Info */}
+          {/* Layer 3: Crisp 2-Line White Headline + Real 5.0 Google Rating & Branch Hours */}
           <div
             data-parallax-layer="3"
             className="animate-hero-rise max-w-[780px] will-change-transform"
           >
-            <h1 className="text-[clamp(1.65rem,3.4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#102B46] drop-shadow-[0_1px_14px_rgba(255,255,255,0.65)]">
+            <h1 className="text-[clamp(1.65rem,3.4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-white drop-shadow-[0_2px_20px_rgba(6,24,46,0.45)]">
               <span className="block sm:whitespace-nowrap">
                 Wujudkan Senyum Sehat
               </span>
-              <span className="block sm:whitespace-nowrap text-[#264B6F]">
+              <span className="block sm:whitespace-nowrap text-[#D9F0FD]">
                 yang Selalu Anda Impikan
               </span>
             </h1>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:mt-5">
               <div
-                className="flex items-center gap-0.5 text-[#40A6D6]"
-                aria-label="Klinik gigi terpercaya di Banjarmasin dan Banjarbaru"
+                className="flex items-center gap-0.5 text-[#F5B041]"
+                aria-label="Rating 5.0 dari 5 bintang di Google Maps"
               >
                 {Array.from({ length: 5 }).map((_, idx) => (
                   <Star
@@ -127,12 +134,15 @@ export default function Hero() {
                   />
                 ))}
               </div>
+              <span className="text-[12.5px] font-semibold text-white">
+                5.0/5
+              </span>
               <span
                 aria-hidden="true"
-                className="hidden h-3.5 w-px bg-[#264B6F]/25 sm:inline-block"
+                className="hidden h-3.5 w-px bg-white/30 sm:inline-block"
               />
-              <p className="inline-flex items-center gap-1.5 text-[12.5px] font-medium tracking-[-0.005em] text-[#1D3F5F] sm:text-[13px]">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#40A6D6]" />
+              <p className="inline-flex items-center gap-1.5 text-[12px] font-medium tracking-[-0.005em] text-white/90 sm:text-[12.5px]">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#7AD0F5]" />
                 <span>
                   Banjarmasin &amp; Loktabat Banjarbaru · Senin–Sabtu 09.00–21.00
                 </span>
@@ -140,19 +150,19 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Layer 4: Restrained Editorial Subcopy + Subtle Scroll Cue */}
+          {/* Layer 4: Crisp Editorial Subcopy + Scroll Cue */}
           <div
             data-parallax-layer="4"
-            className="animate-hero-rise-delay flex max-w-[355px] flex-col items-start gap-3 md:items-end md:pb-1 md:text-right will-change-transform"
+            className="animate-hero-rise-delay flex max-w-[345px] flex-col items-start gap-2.5 md:items-end md:pb-1 md:text-right will-change-transform"
           >
-            <p className="text-[13.5px] font-medium leading-[1.58] text-[#1E4161] drop-shadow-[0_1px_10px_rgba(255,255,255,0.65)] sm:text-[14.5px]">
-              Sehat tidak harus mahal — perawatan gigi estetik dan nyaman di
-              Alalak Utara Banjarmasin &amp; Jl. STM Loktabat Banjarbaru.
+            <p className="text-[13px] font-medium leading-[1.58] text-white/90 drop-shadow-[0_1px_12px_rgba(6,24,46,0.45)] sm:text-[14px]">
+              Sehat tidak harus mahal — perawatan gigi nyaman di Alalak Utara
+              Banjarmasin &amp; Jl. STM Loktabat Banjarbaru.
             </p>
             <button
               type="button"
               onClick={handleScrollDown}
-              className="group inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold tracking-[0.02em] text-[#264B6F] transition-colors hover:text-[#40A6D6]"
+              className="group inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold tracking-[0.02em] text-[#9EDDF9] transition-colors hover:text-white"
             >
               <span>Lihat layanan</span>
               <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />

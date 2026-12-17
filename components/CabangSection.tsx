@@ -72,6 +72,7 @@ export default function CabangSection({
   onSelectBranchForBooking: (branchId: BranchId) => void;
 }) {
   const [activeBranchId, setActiveBranchId] = useState<BranchId>("banjarmasin");
+  const [mapActive, setMapActive] = useState(false);
   const activeBranch =
     BRANCH_LIST.find((b) => b.id === activeBranchId) ?? BRANCH_LIST[0];
 
@@ -189,15 +190,32 @@ export default function CabangSection({
             </div>
           </div>
 
-          <div className="min-h-[240px] overflow-hidden rounded-2xl border border-[#264B6F]/10 bg-[#EAF4FC] md:col-span-7 md:min-h-[290px]">
+          <div
+            className="relative min-h-[240px] overflow-hidden rounded-2xl border border-[#264B6F]/10 bg-[#EAF4FC] md:col-span-7 md:min-h-[290px]"
+            onMouseLeave={() => setMapActive(false)}
+          >
             <iframe
               key={activeBranch.id}
               title={`Peta lokasi ${activeBranch.title}`}
               src={activeBranch.mapsEmbed}
-              className="h-full min-h-[240px] w-full border-0 md:min-h-[290px]"
+              className={`h-full min-h-[240px] w-full border-0 md:min-h-[290px] ${
+                mapActive ? "pointer-events-auto" : "pointer-events-none"
+              }`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+            {!mapActive && (
+              <button
+                type="button"
+                onClick={() => setMapActive(true)}
+                aria-label="Aktifkan interaksi peta Google Maps"
+                className="absolute inset-0 flex cursor-pointer items-end justify-end bg-transparent p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#40A6D6]"
+              >
+                <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#132F4A] shadow-sm ring-1 ring-[#264B6F]/10 backdrop-blur-sm">
+                  Klik peta untuk geser
+                </span>
+              </button>
+            )}
           </div>
         </div>
       </div>

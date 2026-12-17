@@ -54,11 +54,11 @@ export default function RootLayout({
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${mono.variable} h-full scroll-smooth`}
+      className={`${jakarta.variable} ${mono.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="flex min-h-full flex-col bg-[#F4F9FD] font-sans text-[#132F4A] antialiased"
+        className="flex min-h-screen flex-col bg-[#F4F9FD] font-sans text-[#132F4A] antialiased"
       >
         {children}
       </body>

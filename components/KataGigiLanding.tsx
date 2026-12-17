@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import SmoothScrollProvider from "./SmoothScrollProvider";
+import SmoothScrollProvider, { smoothScrollToId } from "./SmoothScrollProvider";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 import LayananSection from "./LayananSection";
@@ -17,9 +17,7 @@ export default function KataGigiLanding() {
   );
 
   const jumpToReservasi = () => {
-    document
-      .getElementById("reservasi")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    smoothScrollToId("reservasi");
   };
 
   const handleSelectService = (bookingLabel: string) => {

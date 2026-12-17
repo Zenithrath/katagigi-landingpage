@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, MapPin, Menu, Phone, X } from "lucide-react";
 import { branches, site } from "@/data/content";
+import { smoothScrollToId } from "./SmoothScrollProvider";
 
 const NAV_ITEMS = [
   { id: "beranda", label: "Beranda", href: "#beranda" },
@@ -75,11 +76,8 @@ export default function Navbar() {
   const scrollToSection = (id: string) => {
     setActiveId(id);
     setMobileOpen(false);
-    lockUntil.current = Date.now() + 850;
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    lockUntil.current = Date.now() + 950;
+    smoothScrollToId(id);
   };
 
   return (
@@ -120,7 +118,7 @@ export default function Navbar() {
           />
         </a>
 
-        {/* Top-Right Real Branches + Scroll-to-Reservasi CTA */}
+        {/* Top-Right Real Branches + Scroll-to-Reservasi CTA (High-Contrast White Over Royal Blue Wall) */}
         <div
           className={`flex items-center gap-5 xl:gap-6 ${
             scrolled ? "pointer-events-none" : "pointer-events-auto"
@@ -128,23 +126,23 @@ export default function Navbar() {
         >
           <a
             href={callHref}
-            className="hidden items-center gap-2 text-[12px] font-medium text-[#1D3E5E] transition-colors hover:text-[#40A6D6] 2xl:inline-flex"
+            className="hidden items-center gap-2 text-[12px] font-medium text-white/95 drop-shadow-[0_1px_10px_rgba(6,24,46,0.55)] transition-colors hover:text-[#9EDDF9] 2xl:inline-flex"
           >
-            <Phone className="h-3.5 w-3.5 text-[#40A6D6]" />
+            <Phone className="h-3.5 w-3.5 text-[#7AD0F5]" />
             <span>{site.phone}</span>
           </a>
 
           <button
             type="button"
             onClick={() => scrollToSection("cabang")}
-            className="hidden cursor-pointer items-start gap-2 text-left text-[11.5px] leading-[1.38] text-[#1D3E5E] transition-colors hover:text-[#264B6F] xl:inline-flex"
+            className="hidden cursor-pointer items-start gap-2 text-left text-[11.5px] leading-[1.38] text-white/95 drop-shadow-[0_1px_10px_rgba(6,24,46,0.55)] transition-colors hover:text-white xl:inline-flex"
           >
-            <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#40A6D6]" />
+            <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7AD0F5]" />
             <span>
-              <span className="font-semibold text-[#132F4A]">
+              <span className="font-semibold text-white">
                 Banjarmasin · Alalak Utara
               </span>
-              <span className="block text-[#486884]">
+              <span className="block text-white/80">
                 Banjarbaru · Jl. STM Loktabat
               </span>
             </span>
@@ -153,7 +151,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => scrollToSection("reservasi")}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] bg-[#264B6F] px-4.5 py-2.5 text-[12.5px] font-semibold text-white shadow-[0_10px_24px_rgba(38,75,111,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1C3B59]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] bg-white px-4.5 py-2.5 text-[12.5px] font-semibold text-[#102B46] shadow-[0_10px_26px_rgba(6,24,46,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EFF8FE]"
           >
             <span>Reservasi</span>
           </button>

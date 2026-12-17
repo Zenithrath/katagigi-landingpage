@@ -16,9 +16,27 @@
 }
 
 html {
-  scroll-behavior: smooth;
   color-scheme: light;
   background-color: #f4f9fd;
+  height: auto;
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
@@ -26,7 +44,7 @@ body {
   background-color: #f4f9fd;
   color: #132f4a;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -102,9 +120,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .animate-notch-drop,
   .animate-hero-photo,
   .animate-hero-rise,
