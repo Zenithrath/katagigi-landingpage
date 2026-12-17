@@ -15,6 +15,7 @@ import { smoothScrollToId } from "./SmoothScrollProvider";
 
 const NAV_ITEMS = [
   { id: "beranda", label: "Beranda", href: "#beranda" },
+  { id: "layanan", label: "Layanan", href: "#layanan" },
   { id: "cabang", label: "Cabang", href: "#cabang" },
   { id: "reservasi", label: "Reservasi", href: "#reservasi" },
 ] as const;

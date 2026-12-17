@@ -4,6 +4,7 @@ import { useState } from "react";
 import SmoothScrollProvider, { smoothScrollToId } from "./SmoothScrollProvider";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
+import LayananGridSection, { AppointmentBanner } from "./LayananGridSection";
 import CabangSection, { type BranchId } from "./CabangSection";
 import ReservasiSection from "./ReservasiSection";
 import FaqCompactSection from "./FaqCompactSection";
@@ -35,7 +36,9 @@ export default function KataGigiLanding() {
       <Navbar />
       <main>
         <Hero />
+        <LayananGridSection onSelectService={handleSelectService} />
         <CabangSection onSelectBranchForBooking={handleSelectBranch} />
+        <AppointmentBanner onBook={jumpToReservasi} />
         <ReservasiSection
           selectedBranchId={selectedBranchId}
           onBranchChange={setSelectedBranchId}
