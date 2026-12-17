@@ -8,7 +8,6 @@ import {
   TracedClinicShowcase,
   TracedEditorialReveal,
   TracedHowItWorks,
-  TracedServicesCarousel,
 } from "./TracedBelowHero";
 import CabangSection, { type BranchId } from "./CabangSection";
 import ReservasiSection from "./ReservasiSection";
@@ -42,7 +41,6 @@ export default function KataGigiLanding() {
       <main>
         <Hero />
         <TracedEditorialReveal />
-        <TracedServicesCarousel onSelectService={handleSelectService} />
         <TracedHowItWorks />
         <TracedClinicShowcase />
         <CabangSection onSelectBranchForBooking={handleSelectBranch} />
