@@ -139,10 +139,10 @@ export default function Hero() {
 
           <button
             type="button"
-            onClick={() => smoothScrollToId("layanan")}
+            onClick={() => smoothScrollToId("cabang")}
             className="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-[13px] font-medium text-white backdrop-blur-md transition-colors hover:bg-white/20"
           >
-            Layanan
+            Cabang
           </button>
         </div>
       </div>
@@ -207,10 +207,10 @@ export default function Hero() {
             </p>
             <button
               type="button"
-              onClick={() => smoothScrollToId("layanan")}
+              onClick={() => smoothScrollToId("cabang")}
               className="group inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold tracking-[0.02em] text-[#9EDDF9] transition-colors hover:text-white"
             >
-              <span>Lihat layanan</span>
+              <span>Lihat cabang</span>
               <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
             </button>
           </div>
