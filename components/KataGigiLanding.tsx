@@ -7,6 +7,7 @@ import Hero from "./Hero";
 import LayananSection from "./LayananSection";
 import CabangSection, { type BranchId } from "./CabangSection";
 import ReservasiSection from "./ReservasiSection";
+import FaqCompactSection from "./FaqCompactSection";
 import FooterSection from "./FooterSection";
 
 export default function KataGigiLanding() {
@@ -43,6 +44,7 @@ export default function KataGigiLanding() {
           selectedService={selectedService}
           onServiceChange={setSelectedService}
         />
+        <FaqCompactSection />
       </main>
       <FooterSection onSelectService={handleSelectService} />
     </SmoothScrollProvider>
